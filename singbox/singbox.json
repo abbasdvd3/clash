@@ -1,121 +1,62 @@
 {
-  "log": {
-    "level": "info",
-    "timestamp": true
-  },
   "dns": {
     "servers": [
       {
-        "type": "local",
-        "tag": "local"
+        "type": "tls",
+        "tag": "google",
+        "server": "8.8.8.8"
       },
       {
-        "type": "hosts",
-        "tag": "hosts",
-        "predefined": {
-          "dns.alidns.com": [
-            "223.5.5.5",
-            "223.6.6.6"
-          ],
-          "dns.google": [
-            "8.8.8.8",
-            "8.8.4.4"
-          ]
-        }
-      },
-      {
-        "type": "https",
-        "tag": "alidns",
-        "domain_resolver": "hosts",
-        "server": "dns.alidns.com"
-      },
-      {
-        "type": "https",
-        "tag": "ggdns",
-        "detour": "Proxy",
-        "domain_resolver": "hosts",
-        "server": "dns.google"
+        "type": "udp",
+        "tag": "local",
+        "server": "223.5.5.5"
       },
       {
         "type": "fakeip",
-        "tag": "fakeip",
+        "tag": "remote",
         "inet4_range": "198.18.0.0/15",
         "inet6_range": "fc00::/18"
       }
     ],
     "rules": [
       {
-        "clash_mode": "direct",
-        "server": "local"
-      },
-      {
-        "clash_mode": "global",
-        "server": "ggdns"
-      },
-      {
         "query_type": [
           "A",
           "AAAA"
         ],
-        "server": "fakeip"
-      },
-      {
-        "rule_set": "geosite-cn",
-        "server": "local"
-      },
-      {
-        "action": "evaluate",
-        "server": "alidns"
-      },
-      {
-        "rule_set": "geoip-cn",
-        "match_response": true,
-        "action": "respond"
+        "server": "remote"
       }
-    ],
-    "final": "ggdns",
-    "strategy": "prefer_ipv4"
+    ]
   },
-  "http_clients": [
-    {
-      "tag": "default",
-      "detour": "Proxy"
-    },
-    {
-      "tag": "direct",
-      "detour": "direct"
-    }
-  ],
   "inbounds": [
-    {
-      "type": "tun",
-      "tag": "tun-in",
-      "address": [
-        "172.19.0.0/30",
-        "fdfe:dcba:9876::/126"
-      ],
-      "auto_route": true,
-      "strict_route": true,
-      "platform": {
-        "http_proxy": {
-          "enabled": true,
-          "server": "127.0.0.1",
-          "server_port": 7890
-        }
-      },
-      "stack": "system"
-    },
     {
       "type": "mixed",
       "tag": "mixed-in",
       "listen": "127.0.0.1",
-      "listen_port": 7890
+      "listen_port": 5590
+    },
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "tun0",
+      "mtu": 9000,
+      "address": "172.18.0.1/30",
+      "dns_mode": "hijack",
+      "dns_address": "172.18.0.2",
+      "auto_route": true,
+      "platform": {
+        "http_proxy": {
+          "enabled": true,
+          "server": "127.0.0.1",
+          "server_port": 5590
+        }
+      }
     }
   ],
   "outbounds": [
     {
       "type": "selector",
-      "tag": "Proxy",
+      "tag": "select",
       "outbounds": [
         "auto",
         "defaultName_2",
@@ -2457,347 +2398,18 @@
   "route": {
     "rules": [
       {
-        "domain_suffix": "nodebuf.com",
-        "outbound": "Proxy"
-      },
-      {
-        "inbound": [
-          "tun-in",
-          "mixed-in"
-        ],
         "action": "sniff"
       },
       {
-        "type": "logical",
-        "mode": "or",
-        "rules": [
-          {
-            "port": 53
-          },
-          {
-            "protocol": "dns"
-          }
-        ],
+        "protocol": "dns",
         "action": "hijack-dns"
-      },
-      {
-        "clash_mode": "rule",
-        "rule_set": "geosite-category-ads-all",
-        "action": "reject"
-      },
-      {
-        "clash_mode": "global",
-        "rule_set": "geosite-category-ads-all",
-        "outbound": "Proxy"
-      },
-      {
-        "clash_mode": "direct",
-        "outbound": "direct"
-      },
-      {
-        "clash_mode": "global",
-        "outbound": "Proxy"
-      },
-      {
-        "domain": [
-          "clash.razord.top",
-          "yacd.metacubex.one",
-          "yacd.haishan.me",
-          "d.metacubex.one"
-        ],
-        "outbound": "direct"
       },
       {
         "ip_is_private": true,
         "outbound": "direct"
-      },
-      {
-        "rule_set": [
-          "geosite-youtube",
-          "geoip-google",
-          "geosite-google",
-          "geosite-github"
-        ],
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": [
-          "geoip-telegram",
-          "geosite-telegram"
-        ],
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": [
-          "geoip-twitter",
-          "geosite-twitter"
-        ],
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": [
-          "geoip-facebook",
-          "geosite-facebook"
-        ],
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": "geosite-bilibili",
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": "geosite-bahamut",
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": "geosite-spotify",
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": "geosite-tiktok",
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": [
-          "geoip-netflix",
-          "geosite-netflix"
-        ],
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": "geosite-disney",
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": [
-          "geoip-apple",
-          "geosite-apple",
-          "geosite-amazon"
-        ],
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": "geosite-microsoft",
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": [
-          "geosite-category-games",
-          "geosite-dmm"
-        ],
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": [
-          "geosite-hbo",
-          "geosite-primevideo"
-        ],
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": "geosite-geolocation-!cn",
-        "outbound": "Proxy"
-      },
-      {
-        "rule_set": [
-          "geoip-cn",
-          "geosite-cn"
-        ],
-        "outbound": "direct"
       }
     ],
-    "rule_set": [
-      {
-        "type": "remote",
-        "tag": "geosite-category-ads-all",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ads-all.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-youtube",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/youtube.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geoip-google",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/google.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-google",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-github",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/github.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geoip-telegram",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/telegram.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-telegram",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/telegram.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geoip-twitter",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/twitter.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-twitter",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/twitter.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geoip-facebook",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/facebook.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-facebook",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/facebook.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-bilibili",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/bilibili.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-bahamut",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/bahamut.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-spotify",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/spotify.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-tiktok",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/tiktok.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geoip-netflix",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/netflix.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-netflix",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/netflix.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-disney",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/disney.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geoip-apple",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo-lite/geoip/apple.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-apple",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/apple.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-amazon",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/amazon.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-microsoft",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/microsoft.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-category-games",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-games.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-dmm",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/dmm.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-hbo",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/hbo.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-primevideo",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/primevideo.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-geolocation-!cn",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/geolocation-!cn.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geoip-cn",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/cn.srs",
-        "http_client": "default"
-      },
-      {
-        "type": "remote",
-        "tag": "geosite-cn",
-        "url": "https://gh-proxy.com/raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.srs",
-        "http_client": "default"
-      }
-    ],
-    "final": "Proxy",
     "auto_detect_interface": true,
     "default_domain_resolver": "local"
-  },
-  "experimental": {
-    "cache_file": {
-      "enabled": true,
-      "store_fakeip": true,
-      "store_dns": true
-    },
-    "clash_api": {
-      "external_controller": "127.0.0.1:9090",
-      "external_ui": "ui",
-      "external_ui_download_url": "https://gh-proxy.com/https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
-      "external_ui_download_detour": "direct",
-      "default_mode": "rule"
-    }
   }
 }
