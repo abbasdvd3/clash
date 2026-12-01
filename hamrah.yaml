@@ -107,6 +107,7 @@ proxy-providers:
     type: http
     url: https://raw.githubusercontent.com/abbasdvd3/clash/refs/heads/main/v2ray/C2
     path: hamrah/proxies/provider1.yaml
+    exclude-type: "direct|redir-in|DNS|trojan|ss"
     interval: 
     health-check: {enable: true,url: "https://www.gstatic.com/generate_204",interval: 300}
     proxies: DIRECT
@@ -127,6 +128,7 @@ proxy-providers:
     type: http
     url: https://www.xrayvip.com/free.txt #https://raw.githubusercontent.com/lagzian/SS-Collector/main/configs/us/ss.b64
     path: hamrah/proxies/provider3.yaml
+    exclude-type: "direct|redir-in|DNS|trojan|ss"
     interval: 
     health-check: {enable: true,url: "https://www.gstatic.com/generate_204",interval: 300}
     proxies: DIRECT
@@ -205,7 +207,7 @@ proxy-groups:
   - name: select
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Proxy.png
-    exclude-type: "Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|rematch"
+    exclude-type: "Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|rematch|ss"
     proxies:
     use:
       - "provider1"
@@ -223,7 +225,7 @@ proxy-groups:
     timeout: 5000
     max-failed-times: 5
     disable-udp: true
-    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch"
+    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch|ss"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png
     
   - name: fallback
@@ -237,7 +239,7 @@ proxy-groups:
     timeout: 5000
     max-failed-times: 5
     disable-udp: true
-    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch"
+    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch|ss"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Round_Robin_1.png
     
   - name: load-balance
@@ -251,7 +253,7 @@ proxy-groups:
     timeout: 5000
     max-failed-times: 5
     disable-udp: true
-    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch"
+    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch|ss"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Round_Robin.png
     
   - name: url-🇺🇸
@@ -267,7 +269,7 @@ proxy-groups:
     include-all: true
     filter: "美国|USA|美國|us|US|United States|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD"
     exclude: "ir|🇮🇷|tr|🇹🇷|gb|🇬🇧|🇷🇴|ro|ru|en|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW"
-    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Sudoku|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh|Iran|dns-out|rematch"
+    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Sudoku|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh|Iran|dns-out|rematch|ss"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/United_States.png
     
   - name: back+🇺🇸
@@ -282,7 +284,7 @@ proxy-groups:
     max-failed-times: 5
     disable-udp: true
     hidden: true
-    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh|Trojan|Iran|dns-out|rematch"
+    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh|Trojan|Iran|dns-out|rematch|ss"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Global.png
     
   - name: rematch social
@@ -297,7 +299,7 @@ proxy-groups:
     disable-udp: true
     exclude: "(?i)^(?!.*(?:🇭🇰|🇯🇵|🇺🇸|🇸🇬|🇨🇳|港|hk|hongkong|台|tw|taiwan|日|jp|japan|新|sg|singapore|)).*|ir|🇮🇷|tr|🇹🇷|gb|🇬🇧|🇷🇴|ro|ru|en|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/AI.png
-    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|Iran|dns-out|rematch|ss|Shadowsocks|ShadowsocksR|VMess|VLESS"
+    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|Iran|dns-out|rematch|ss|Shadowsocks|ShadowsocksR|VMess|VLESS|ss"
     use:
       - "provider1"
       - "provider2"
