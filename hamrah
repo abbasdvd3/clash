@@ -309,95 +309,47 @@ proxies:
     server: 127.0.0.1
 proxy-groups:
   - name: "PROXY"
-    type: "fallback"
+    type: "select"
     url: "https://www.gstatic.com/generate_204"
     icon: "https://fastly.jsdelivr.net/gh/clash-verge-rev/clash-verge-rev.github.io/main/docs/assets/icons/adjust.svg"
     exclude-type: "direct|redir-in|DNS|Trojan"
     hidden: false
     proxies:
       - "🎈Auto"
-      - "🤖 AI"
-      - "fallback=🇺🇲"
-      - "🇺🇲"
+      - "🎈select"
+      - "🎈fallback"
+      - "🎈🇺🇲"
+  - name: "🎈select"
+    type: "select"
+    url: "https://www.gstatic.com/generate_204"
+    exclude-type: "direct|redir-in|Trojan"
+    include-all-providers: true
+    hidden: false
+    icon: "https://raw.githubusercontent.com/abbasdvd3/clash/refs/heads/main/provide/Azadi.jpg"
+
   - name: "🎈Auto"
-    type: "fallback"
+    type: "url-test"
+    url: "https://www.gstatic.com/generate_204"
     exclude-type: "direct|redir-in|Trojan"
     include-all-providers: true
     hidden: true
     icon: "https://raw.githubusercontent.com/abbasdvd3/clash/refs/heads/main/provide/Azadi.jpg"
 
-  - name: "fallback"
+  - name: "🎈fallback"
     type: "fallback"
+    url: "https://www.gstatic.com/generate_204"
     exclude-type: "direct|redir-in|Trojan"
     include-all-providers: true
     hidden: true
     icon: "https://raw.githubusercontent.com/abbasdvd3/clash/refs/heads/main/provide/Azadi.jpg"
 
-  - name: "🤖 AI"
-    type: "fallback"
-    hidden: true
-    exclude-type: "direct|redir-in|Trojan"
-    icon: "https://raw.gitmirror.com/Koolson/Qure/master/IconSet/Color/Airport.png"
-    proxies:
-      - "🇺🇲"
-      - "🇭🇰"
-      - "🇯🇵"
-      - "🇹🇼"
-      - "🇸🇬"
-      - "🇰🇷"
-  - name: "🇭🇰"
-    type: "fallback"
-    include-all-providers: true
-    hidden: true
-    exclude-type: "direct|redir-in|Trojan"
-    filter: "🇭🇰|HK|Hong|Kong|HGC|WTT|CMI|"
-    proxies: 
-    use:
-
-  - name: "🇯🇵"
-    type: "fallback"
-    include-all-providers: true
-    hidden: true
-    exclude-type: "direct|redir-in|Trojan"
-    filter: "🇯🇵|JP|Japan|Tokyo|Osaka|Saitama"
-
-  - name: "🇺🇲"
-    type: "fallback"
+  - name: "🎈🇺🇲"
+    type: "url-test"
     url: "https://www.gstatic.com/generate_204"
     include-all-providers: true
     hidden: true
     exclude-type: "direct|redir-in|Trojan"
     filter: "🇺🇸|US|America|United.*?States"
-
-  - name: "fallback=🇺🇲"
-    type: "fallback"
-    url: "https://www.gstatic.com/generate_204"
-    include-all-providers: true
-    hidden: true
-    exclude-type: "direct|redir-in|Trojan"
-    filter: "🇺🇸|US|America|United.*?States"
-
-  - name: "🇹🇼"
-    type: "fallback"
-    include-all-providers: true
-    hidden: true
-    exclude-type: "direct|redir-in|Trojan"
-    filter: "🇹🇼|TW|TaiwanCHT|HINET"
-
-  - name: "🇸🇬"
-    type: "fallback"
-    include-all-providers: true
-    hidden: true
-    exclude-type: "direct|redir-in|Trojan"
-    filter: "🇸🇬|SG|Singapore"
-
-  - name: "🇰🇷"
-    type: "fallback"
-    url: "https://www.gstatic.com/generate_204"
-    include-all-providers: true
-    hidden: true
-    exclude-type: "direct|redir-in|Trojan"
-    filter: "🇰🇷|KO?R|Korea"
 
   - name: "🎯 Direct"
     type: "select"
