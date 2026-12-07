@@ -22,7 +22,7 @@ keep-alive-interval: 30
 disable-keep-alive: false
 keep-alive-idle: 15
 find-process-mode: strict
-unified-delay: true
+unified-delay: false
 tcp-concurrent: true
 global-client-fingerprint: random
 geodata-mode: true
@@ -41,7 +41,7 @@ profile:
   store-fake-ip: true
 
 tun:
-  enable: true
+  enable: false
   mtu: 1500
   device: clash
   stack: mixed
@@ -52,28 +52,18 @@ tun:
   auto-redirect: true
   auto-detect-interface: true
 dns:
-  enable: false
+  enable: true
   cache-algorithm: arc
-  prefer-h3: true
+  prefer-h3: false
   use-hosts: true
-  use-system-hosts: true
-  respect-rules: true
+  use-system-hosts: false
+  respect-rules: false
   listen: 0.0.0.0:5591
-  ipv6: true
+  ipv6: false
   nameserver:
-    - system
+    - 127.0.0.1:5591
     - 114.114.114.114
     - 8.8.8.8 
-    - tls://223.5.5.5:853 
-    - https://doh.pub/dns-query 
-    - https://dns.alidns.com/dns-query#h3=true 
-    - https://mozilla.cloudflare-dns.com/dns-query#DNS&h3=true
-    - quic://dns.adguard.com:784
-    - https://cloudflare-dns.com/dns-query
-    - https://sky.rethinkdns.com/dns-query
-  proxy-server-nameserver:
-    - https://cloudflare-dns.com/dns-query:784
-    - https://dnspub.restena.lu/dns-query
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter-mode: blacklist
@@ -131,12 +121,8 @@ dns:
     - "+.stun.playstation.net"
     - "*.mcdn.bilivideo.cn"
     - "ntp.ntsc.ac.cn"
-  fallback:
-    - tcp://8.8.8.8
-    - tcp://1.1.1.1
-    - https://sky.rethinkdns.com/dns-query
   fallback-filter:
-    geoip: true
+    geoip: false
     geoip-code: ir
     geosite:                         
    #   - social
