@@ -85,7 +85,7 @@ proxy-groups:
   - name: Proxy
     type: select
     disable-udp: true
-    exclude-type: direct|redir-in|DNS|trojan
+    exclude-type: direct|redir-in|DNS|trojan|ss
     proxies:
       - Auto
       - fallback
@@ -95,7 +95,7 @@ proxy-groups:
   - name: select
     type: select
     disable-udp: true
-    exclude-type: direct|redir-in|DNS|trojan
+    exclude-type: direct|redir-in|DNS|trojan|ss
     include-all-providers: true
     proxies:
       
@@ -103,38 +103,38 @@ proxy-groups:
     type: url-test
     include-all-providers: true
     hidden: true
-    exclude-type: Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh
+    exclude-type: Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|ss
     
   - name: fallback
     type: fallback
     include-all-providers: true
-    exclude-type: Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh
+    exclude-type: Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|ss
     hidden: true
     
   - name: Geo-SG
     type: fallback
     include-all-providers: true
-    exclude-type: Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh
+    exclude-type: Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|ss
     hidden: true
     filter: "HongKong|HK|香港|Singapore|SG|新加坡Taiwan|TW|台湾|Germany|Deutsch|DE|德国"
     
   - name: Geo-JP
     type: fallback
-    exclude-type: Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh
+    exclude-type: Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|ss
     include-all-providers: true
     hidden: true
     filter: "Japan|JP|日本"
     
   - name: Geo-US
     type: fallback
-    exclude-type: Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh
+    exclude-type: Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|ss
     include-all-providers: true
     hidden: true
     filter: "America|United States|US|美国"
     
   - name: Geo-CN
     type: fallback
-    exclude-type: Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh
+    exclude-type: Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|ss
     include-all-providers: true
     hidden: true
     filter: "China|CN|中国"
