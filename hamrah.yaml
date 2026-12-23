@@ -171,7 +171,27 @@ proxy-providers:
 #    interval: 
 #    health-check: {enable: true,url: "https://www.gstatic.com/generate_204",interval: 300}
 #    proxies: PROXY
-
+  A2:
+    type: http
+    url: "https://raw.githubusercontent.com/mmpx12/proxy-list/refs/heads/master/proxies.txt"
+    path: ./hamrah/A2.yaml
+    exclude-type: "ss|Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Relay|Smart|ShadowsocksR|Snell|Trojan|Ssh|Masque|TrustTunnel|ShadowQuic|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
+    interval: 300
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      timeout: 3
+      lazy: false
+      Accept: ["*/*"]
+      Connection: ["keep-alive"]
+      expected-status: 204
+      header:
+      User-Agent:
+      - "Clash/v1.18.0"
+      - "mihomo/1.18.3"
+      - "meta/0.2.0.9.smart"
+      - "meta/0.2.0.9.meta"
          
 proxies:
   - name: Iran
