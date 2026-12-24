@@ -211,11 +211,11 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Proxy.png
     exclude-type: "Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay"
     default-selected: fallback
-    lazy: true
-    empty-fallback: COMPATIBLE
+    lazy: false
+    empty-fallback: REJECT
     timeout: 3500
     max-failed-times: 5
-    disable-udp: true
+    disable-udp: false
     proxies:
       - "fallback"
       - "Auto"
@@ -230,9 +230,7 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Proxy.png
     exclude-type: "Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|rematch"
     proxies:
-    use:
-      - "provider1"
-      - "provider2"
+    include-all: true
 
     
   - name: Auto
@@ -241,11 +239,11 @@ proxy-groups:
     interval: 300
     hidden: true
     include-all: true
-    lazy: true
-    empty-fallback: COMPATIBLE
+    lazy: false
+    empty-fallback: REJECT
     timeout: 5000
     max-failed-times: 5
-    disable-udp: true
+    disable-udp: false
     exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png
     
@@ -255,11 +253,11 @@ proxy-groups:
     interval: 300
     hidden: false
     include-all: true
-    lazy: true
-    empty-fallback: COMPATIBLE
+    lazy: false
+    empty-fallback: REJECT
     timeout: 5000
     max-failed-times: 5
-    disable-udp: true
+    disable-udp: false
     exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Round_Robin_1.png
     
@@ -269,11 +267,11 @@ proxy-groups:
     interval: 300
     hidden: true
     include-all: true
-    lazy: true
-    empty-fallback: COMPATIBLE
+    lazy: false
+    empty-fallback: REJECT
     timeout: 5000
     max-failed-times: 5
-    disable-udp: true
+    disable-udp: false
     exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Round_Robin.png
     
@@ -281,11 +279,11 @@ proxy-groups:
     type: url-test
     url: https://www.gstatic.com/generate_204
     interval: 300
-    lazy: true
-    empty-fallback: COMPATIBLE
+    lazy: false
+    empty-fallback: REJECT
     timeout: 5000
     max-failed-times: 5
-    disable-udp: true
+    disable-udp: false
     hidden: true
     include-all: true
     filter: "美国|USA|美國|us|US|United States|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD"
@@ -299,11 +297,12 @@ proxy-groups:
     include-all: true
     filter: "美国|USA|美國|us|US|United States|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD"
     interval: 300
-    lazy: true
-    empty-fallback: COMPATIBLE
+    lazy: false
+    include-all: true
+    empty-fallback: REJECT
     timeout: 5000
     max-failed-times: 5
-    disable-udp: true
+    disable-udp: false
     hidden: true
     exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh|Trojan|Iran|dns-out|rematch"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Global.png
@@ -313,19 +312,29 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
     hidden: true
-    lazy: true
-    empty-fallback: COMPATIBLE
+    empty-fallback: REJECT
     timeout: 5000
     max-failed-times: 5
-    disable-udp: true
+    disable-udp: false
+    proxies:
+      - "Auto"
+      - "load-balance"
+      - "fallback"
+      - "back+🇺🇸"
+      - "url-🇺🇸"
+    
+    empty-fallback: REJECT
+    timeout: 5000
+    max-failed-times: 5
+    disable-udp: false
     exclude: "(?i)^(?!.*(?:🇭🇰|🇯🇵|🇺🇸|🇸🇬|🇨🇳|港|hk|hongkong|台|tw|taiwan|日|jp|japan|新|sg|singapore|)).*|ir|🇮🇷|tr|🇹🇷|gb|🇬🇧|🇷🇴|ro|ru|en|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/AI.png
     exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|Iran|dns-out|rematchs"
   
   - name: 🎯 Direct
     type: select
-    disable-udp: true
-    lazy: true
+    disable-udp: false
+    lazy: false
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Proxy.png
     proxies:
       - "Iran"
