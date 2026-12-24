@@ -12,8 +12,12 @@ external-controller-tls: 127.0.0.1:9443
 secret: "0000" 
 external-controller-cors:
   allow-origins:
-    - "*"
-  allow-private-network: true
+    http://127.0.0.1:9090
+    - https://127.0.0.1:9090
+    - http://localhost:9090
+    - https://localhost:9090
+  allow-private-network: false
+
 external-controller-unix: mihomo.sock
 external-controller-pipe: \\.\pipe\mihomo
 external-controller-routing-mark: 0
@@ -50,47 +54,262 @@ profile:
 experimental:
   quic-go-disable-gso: false
   quic-go-disable-ecn: false
-
+ntp:
+  enable: false
+  write-to-system: false
+  server: ntp.aliyun.com
+  port: 123
+  interval: 30
+experimental:
+  quic-go-disable-gso: false
+  quic-go-disable-ecn: false
+external-controller-cors:
+  allow-origins:
+    - http://127.0.0.1:9090
+    - https://127.0.0.1:9090
+    - http://localhost:9090
+    - https://localhost:9090
+  allow-private-network: false
 sniffer:
   enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: false
   sniff:
     HTTP:
-      ports: [80, 8080-8880]
+      ports:
+        - '80'
+        - 8080-8880
       override-destination: true
     TLS:
-      ports: [443, 8443]
+      ports:
+        - '443'
+        - '8443'
     QUIC:
-      ports: [443, 8443]
+      ports:
+        - '443'
+        - '8443'
+  force-domain:
+    - +.google.com
+    - +.youtube.com
+    - +.telegram.org
+    - +.openai.com
+    - +.anthropic.com
+    - +.claude.ai
+    - +.claude.com
+    - +.claude.dev
+    - +.claudeusercontent.com
+    - +.twitter.com
+    - +.x.com
+    - +.googlevideo.com
+    - +.ytimg.com
+    - +.chatgpt.com
+  skip-dst-address:
+    - 91.105.192.0/23
+    - 91.108.4.0/22
+    - 91.108.8.0/21
+    - 91.108.16.0/21
+    - 91.108.56.0/22
+    - 95.161.64.0/20
+    - 149.154.160.0/20
+    - 185.76.151.0/24
+    - 2001:b28:f23d::/48
+    - 2001:b28:f23f::/48
+    - 2001:67c:4e8::/48
   skip-domain:
-    - "Mijia Cloud"
-    - "+.push.apple.com"
-
+    - geosite:cn
+    - geosite:geolocation-cn
+    - geosite:category-ads-all
+    - geosite:category-games-cn
+    - +.gstatic.com
+    - +.msftconnecttest.com
+    - +.msftncsi.com
+    - +.captive.apple.com
+    - +.router.asus.com
+    - +.tplogin.cn
+    - +.hiwifi.com
+    - +.phicomm.me
+    - +.local
+    - +.lan
+    - +.home.arpa
+    - +.unionpay.com
+    - +.95516.com
+    - +.alipay.com
+    - +.alipayobjects.com
+    - +.tenpay.com
+    - +.wechatpay.cn
+    - +.abchina.com
+    - +.abchina.com.cn
+    - +.icbc.com.cn
+    - +.ccb.com
+    - +.boc.cn
+    - +.bankofchina.com
+    - +.cmbchina.com
+    - +.bankcomm.com
+    - +.psbc.com
+    - +.spdb.com.cn
+    - +.cib.com.cn
+    - +.cmbc.com.cn
+    - +.pingan.com
+    - +.cgbchina.com.cn
+    - +.hxb.com.cn
+    - +.cebbank.com
+    - +.citicbank.com
+    - +.ecitic.com
+    - +.gfbazc.com
+    - +.fzuol.com
+    - +.netsunion.org.cn
+    - +.tongdun.net
+    - +.ishumei.com
+    - +.geetest.com
+    - +.trustdevice.net
+    - +.rongcloud.cn
+    - +.rongcloud.com
+    - +.umeng.com
+    - +.umengcloud.com
+    - +.tongduncdn.com
+    - +.dingxiangyun.com
+    - +.dingxiangyun.cn
+    - +.rong360.com
+    - +.99bill.com
+    - +.chinapay.com
+    - +.yeepay.com
+    - +.jdpay.com
+    - +.unionpaysecure.com
+    - +.pingan.com.cn
+    - +.aegis.qq.com
+    - +.riskradar.net
+    - +.cpic.com.cn
+    - +.zhongan.com
+    - +.eastmoney.com
+    - +.htsc.com.cn
+    - +.gtja.com
+    - +.jpush.cn
+    - +.jpush.io
+    - +.jiguang.cn
+    - +.weixin.qq.com
+    - +.wx.qq.com
+    - +.servicewechat.com
+    - +.12306.cn
+    - +.railway12306.cn
+    - +.chinatax.gov.cn
+    - +.fuwu.nhsa.gov.cn
+    - +.gjzwfw.gov.cn
+    - +.xiaojukeji.com
+    - +.didichuxing.com
+    - +.work.weixin.qq.com
+    - +.meeting.tencent.com
+    - +.taobao.com
+    - +.jd.com
+    - +.pinduoduo.com
+    - +.meituan.com
+    - +.dianping.com
+    - +.ele.me
+    - +.amap.com
+    - +.baidu.com
+    - +.xiaohongshu.com
+    - +.kuaishou.com
+    - +.163.com
+    - +.weibo.com
+    - +.zhihu.com
+    - +.ctrip.com
+    - +.qunar.com
+    - +.sf-express.com
+    - +.dingtalk.com
+    - +.feishu.cn
+    - +.xuexi.cn
+    - +.chsi.com.cn
 tun:
-  enable: false
-  stack: mixed
-  dns-hijack:
-    - "any:53"
-    - "tcp://any:53"
+  enable: true
+  stack: mips
+  congestion-controller: bbr
   auto-route: true
+  strict-route: true
   auto-redirect: true
   auto-detect-interface: true
+  dns-hijack:
+    - 0.0.0.0:53
+  udp-timeout: 300
+  route-exclude-address:
+    - 127.0.0.0/8
+    - ::1/128
 
 dns:
   enable: true
   ipv6: true
+  use-hosts: true
+  cache-algorithm: arc
   listen: 0.0.0.0:5591
+  prefer-h3: false
+  use-system-hosts: true
   enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/15
+  fake-ip-range6: 2001:2::1/48
+  fake-ip-disable-mapping: false
   fake-ip-filter:
-    - "*"
-    - "+.lan"
-    - "+.local"
-    - "+.market.xiaomi.com"
+    - rule-set:private
+    - rule-set:fakeip_filter
+    - rule-set:geolocation-cn
+    - rule-set:googlefcm
   default-nameserver:
-    - tls://223.5.5.5
-    - tls://223.6.6.6
+    - https://223.5.5.5/dns-query#DIRECT
+    - https://1.12.12.12/dns-query#DIRECT
+    - 'https://[2400:3200::1]/dns-query#DIRECT'
+    - 'https://[2402:4e00::]/dns-query#DIRECT'
+  proxy-server-nameserver:
+    - https://223.5.5.5/dns-query#DIRECT
+    - https://doh.pub/dns-query#DIRECT
+    - 'https://[2400:3200::1]/dns-query#DIRECT'
+    - 'https://[2402:4e00::]/dns-query#DIRECT'
   nameserver:
-    - https://doh.pub/dns-query
-    - https://dns.alidns.com/dns-query
+    - https://cloudflare-dns.com/dns-query#PROXY
+    - https://dns.google/dns-query#PROXY
+    - 'https://[2606:4700:4700::1111]/dns-query#PROXY'
+    - 'https://[2001:4860:4860::8888]/dns-query#PROXY'
+  nameserver-policy:
+    rule-set:cn:
+      - https://223.5.5.5/dns-query#DIRECT
+      - https://1.12.12.12/dns-query#DIRECT
+      - 'https://[2400:3200::1]/dns-query#DIRECT'
+      - 'https://[2402:4e00::]/dns-query#DIRECT'
+  direct-nameserver:
+    - https://223.5.5.5/dns-query#DIRECT
+    - https://1.12.12.12/dns-query#DIRECT
+    - 'https://[2400:3200::1]/dns-query#DIRECT'
+    - 'https://[2402:4e00::]/dns-query#DIRECT'
+  fake-ip-filter-mode: blacklist
+  respect-rules: false
+hosts:
+  dns.alidns.com:
+    - 223.5.5.5
+    - 223.6.6.6
+    - 2400:3200::1
+    - 2400:3200:baba::1
+  doh.pub:
+    - 1.12.12.12
+    - 120.53.53.53
+    - '2402:4e00::'
+    - '2402:4e00:1::'
+  dns.google:
+    - 8.8.8.8
+    - 8.8.4.4
+    - 2001:4860:4860::8888
+    - 2001:4860:4860::8844
+  cloudflare-dns.com:
+    - 1.1.1.1
+    - 1.0.0.1
+    - 2606:4700:4700::1111
+    - 2606:4700:4700::1001
+  services.googleapis.cn: services.googleapis.com
+  +.mcdn.bilivideo.com:
+    - 0.0.0.0
+  +.mcdn.bilivideo.cn:
+    - 0.0.0.0
+  +.edge.mountaintoys.cn:
+    - 0.0.0.0
+  +.h2.smtcdns.net:
+    - 0.0.0.0
+
 
 proxy-providers:
   provider:
@@ -604,7 +823,33 @@ rules:
   - DOMAIN-SUFFIX,messenger.com,PROXY
   - DOMAIN-SUFFIX,netdna-cdn.com,PROXY
   - DOMAIN-SUFFIX,nintendo.net,PROXY
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
+  - DOMAIN,fsend.cn,PROXY
+  - AND,((NETWORK,UDP),(DST-PORT,3478-3497)),REJECT
+  - AND,((NETWORK,UDP),(DST-PORT,5349)),REJECT
+  - AND,((NETWORK,UDP),(DST-PORT,19302-19309)),REJECT
+  - AND,((NETWORK,TCP),(DST-PORT,3478-3497)),REJECT
+  - AND,((NETWORK,TCP),(DST-PORT,5349)),REJECT
+  - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((OR,((RULE-SET,cn),(RULE-SET,cn_ip,no-resolve)))))),REJECT
+  - DOMAIN,anthropic.auth0.com,PROXY
+  - DOMAIN,anthropic.com.cdn.cloudflare.net,PROXY
+  - DOMAIN,browser-intake-us5-datadoghq.com,PROXY
+  - IP-CIDR,160.79.104.0/21,PROXY,no-resolve
+  - IP-CIDR6,2607:6bc0::/48,PROXY,no-resolve
+  - IP-CIDR6,2607:6bc0:11::/48,PROXY,no-resolve
+  - IP-ASN,399358,PROXY,no-resolve
+  - DOMAIN-SUFFIX,mb3admin.com,PROXY
+  - DOMAIN-SUFFIX,nubebelle.com,PROXY
+  - DOMAIN-KEYWORD,emby,PROXY
+  - PROCESS-NAME,com.mb.android,PROXY
+  - PROCESS-NAME,tv.emby.embyatv,PROXY
+  - PROCESS-NAME,com.hush.yamby,PROXY
+  - PROCESS-NAME,com.jellycine.app,PROXY
+  - PROCESS-NAME,com.mountains.hills,PROXY
+  - PROCESS-NAME,RodelPlayer.App.exe,PROXY
   - DOMAIN-SUFFIX,nsstatic.net,PROXY
+  - PROCESS-NAME,com.feifeiduck.capyplayer,PROXY
   - DOMAIN-SUFFIX,nytstyle.com,PROXY
   - DOMAIN-SUFFIX,overcast.fm,PROXY
   - DOMAIN-SUFFIX,openvpn.net,PROXY
