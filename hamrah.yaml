@@ -93,27 +93,28 @@ dns:
     - https://dns.alidns.com/dns-query
 
 proxy-providers:
-#  provider:
-#    type: http
-#    url: https://raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml  #https://raw.githubusercontent.com/proxifly/free-proxy-list/refs/heads/main/proxies/countries/US/data.txt
-#    path: hamrah/proxies/provider.yaml
-#    interval: 
-#    health-check: {enable: true,url: "https://www.gstatic.com/generate_204",interval: 300}
-#    proxies: DIRECT
-#    override:
-#      additional-prefix: smux
-#      smux: {enabled: true, protocol: h2mux, max-connections: 40, min-streams: 8, statistic: false, only-tcp: false, padding: true}
-  provider1:
+  provider:
     type: http
-    url: https://raw.githubusercontent.com/abbasdvd3/clash/refs/heads/main/v2ray/C2
-    path: hamrah/proxies/provider1.yaml
-    exclude-type: "direct|redir-in|DNS|trojan|ss"
+    url: https://raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml  #https://raw.githubusercontent.com/proxifly/free-proxy-list/refs/heads/main/proxies/countries/US/data.txt
+    path: hamrah/proxies/provider.yaml
+    exclude-type: "direct|redir-in|DNS|trojan"
     interval: 
     health-check: {enable: true,url: "https://www.gstatic.com/generate_204",interval: 300}
     proxies: DIRECT
-#    override:
-#      additional-prefix: smux
-#      smux: {enabled: true, protocol: h2mux, max-connections: 40, min-streams: 8, statistic: false, only-tcp: false, padding: true}
+    override:
+      additional-prefix: smux
+      smux: {enabled: true, protocol: h2mux, max-connections: 40, min-streams: 8, statistic: false, only-tcp: false, padding: true}
+  provider1:
+    type: http
+    url: https://raw.githubusercontent.com/proxifly/free-proxy-list/refs/heads/main/proxies/countries/US/data.txt
+    path: hamrah/proxies/provider1.yaml
+    exclude-type: "direct|redir-in|DNS|trojan"
+    interval: 
+    health-check: {enable: true,url: "https://www.gstatic.com/generate_204",interval: 300}
+    proxies: DIRECT
+    override:
+      additional-prefix: smux
+      smux: {enabled: true, protocol: h2mux, max-connections: 40, min-streams: 8, statistic: false, only-tcp: false, padding: true}
 #  provider2:
 #    type: http
 #    url: https://raw.githubusercontent.com/ssrsub/ssr/master/clash.yaml
@@ -126,15 +127,15 @@ proxy-providers:
 #      smux: {enabled: true, protocol: h2mux, max-connections: 40, min-streams: 8, statistic: false, only-tcp: false, padding: true}
   provider2:
     type: http
-    url: https://www.xrayvip.com/free.txt #https://raw.githubusercontent.com/lagzian/SS-Collector/main/configs/us/ss.b64
+    url: https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt #https://www.xrayvip.com/free.txt #https://raw.githubusercontent.com/lagzian/SS-Collector/main/configs/us/ss.b64
     path: hamrah/proxies/provider3.yaml
-    exclude-type: "direct|redir-in|DNS|trojan|ss"
+    exclude-type: "direct|redir-in|DNS|trojan"
     interval: 
     health-check: {enable: true,url: "https://www.gstatic.com/generate_204",interval: 300}
     proxies: DIRECT
-#    override:
-#      additional-prefix: smux
-#      smux: {enabled: true, protocol: h2mux, max-connections: 40, min-streams: 8, statistic: false, only-tcp: false, padding: true}
+    override:
+      additional-prefix: smux
+      smux: {enabled: true, protocol: h2mux, max-connections: 40, min-streams: 8, statistic: false, only-tcp: false, padding: true}
 #  provider4:
 #    type: http
 #    url: https://raw.githubusercontent.com/lagzian/SS-Collector/main/configs/us/vless.b64
@@ -171,11 +172,11 @@ proxy-providers:
 #    interval: 
 #    health-check: {enable: true,url: "https://www.gstatic.com/generate_204",interval: 300}
 #    proxies: PROXY
-  A2:
+  provider8:
     type: http
     url: "https://raw.githubusercontent.com/mmpx12/proxy-list/refs/heads/master/proxies.txt"
-    path: ./hamrah/A2.yaml
-    exclude-type: "ss|Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Relay|Smart|ShadowsocksR|Snell|Trojan|Ssh|Masque|TrustTunnel|ShadowQuic|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
+    path: hamrah/proxies/provider8.yaml
+    exclude-type: "Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Relay|Smart|Trojan|Ssh|Masque|TrustTunnel|ShadowQuic|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
     interval: 300
     health-check:
       enable: true
@@ -227,7 +228,7 @@ proxy-groups:
   - name: select
     type: select
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Proxy.png
-    exclude-type: "Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|rematch|ss"
+    exclude-type: "Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|rematch"
     proxies:
     use:
       - "provider1"
@@ -245,7 +246,7 @@ proxy-groups:
     timeout: 5000
     max-failed-times: 5
     disable-udp: true
-    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch|ss"
+    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png
     
   - name: fallback
@@ -259,7 +260,7 @@ proxy-groups:
     timeout: 5000
     max-failed-times: 5
     disable-udp: true
-    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch|ss"
+    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Round_Robin_1.png
     
   - name: load-balance
@@ -273,7 +274,7 @@ proxy-groups:
     timeout: 5000
     max-failed-times: 5
     disable-udp: true
-    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch|ss"
+    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|trojan|Iran|dns-out|rematch"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Round_Robin.png
     
   - name: url-🇺🇸
@@ -289,7 +290,7 @@ proxy-groups:
     include-all: true
     filter: "美国|USA|美國|us|US|United States|美|🇺🇸|US|USA|SJC|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD"
     exclude: "ir|🇮🇷|tr|🇹🇷|gb|🇬🇧|🇷🇴|ro|ru|en|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW"
-    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Sudoku|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh|Iran|dns-out|rematch|ss"
+    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh|Iran|dns-out|rematch"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/United_States.png
     
   - name: back+🇺🇸
@@ -304,7 +305,7 @@ proxy-groups:
     max-failed-times: 5
     disable-udp: true
     hidden: true
-    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh|Trojan|Iran|dns-out|rematch|ss"
+    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Relay|Selector|Fallback|URLTest|LoadBalance|Ssh|Trojan|Iran|dns-out|rematch"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Global.png
     
   - name: rematch social
@@ -319,11 +320,7 @@ proxy-groups:
     disable-udp: true
     exclude: "(?i)^(?!.*(?:🇭🇰|🇯🇵|🇺🇸|🇸🇬|🇨🇳|港|hk|hongkong|台|tw|taiwan|日|jp|japan|新|sg|singapore|)).*|ir|🇮🇷|tr|🇹🇷|gb|🇬🇧|🇷🇴|ro|ru|en|美|港|坡|台|新|日|韩|奥|比|保|克罗地亚|塞|捷|丹|爱沙|芬|法|德|希|匈|爱尔|意|拉|立|卢|马其它|荷|波|葡|罗|斯洛伐|斯洛文|西|瑞|英|🇭🇰|🇼🇸|🇹🇼|🇸🇬|🇯🇵|🇰🇷|🇬🇧|🇦🇹|🇧🇪|🇨🇿|🇩🇰|🇫🇮|🇫🇷|🇩🇪|🇮🇪|🇮🇹|🇱🇹|🇱🇺|🇳🇱|🇵🇱|🇸🇪|HK|TW|SG|JP|KR|GB|CDG|FRA|AMS|MAD|BCN|FCO|MUC|BRU|HKG|TPE|TSA|KHH|SIN|XSP|NRT|HND|KIX|CTS|FUK|JFK|LAX|ORD|ATL|DFW|SFO|MIA|SEA|IAD|LHR|LGW"
     icon: https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/AI.png
-    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|Iran|dns-out|rematch|ss|Shadowsocks|ShadowsocksR|VMess|VLESS|ss"
-    use:
-      - "provider1"
-      - "provider2"
-#      - "provider7"
+    exclude-type: "rematch|Direct|Reject|Pass|Compatible|RejectDrop|Dns|Trojan|Relay|Iran|dns-out|rematchs"
   
   - name: 🎯 Direct
     type: select
