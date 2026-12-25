@@ -12,7 +12,7 @@ external-controller-tls: 127.0.0.1:9443
 secret: "0000" 
 external-controller-cors:
   allow-origins:
-    http://127.0.0.1:9090
+    - http://127.0.0.1:9090
     - https://127.0.0.1:9090
     - http://localhost:9090
     - https://localhost:9090
@@ -109,10 +109,10 @@ sniffer:
     - 2001:b28:f23f::/48
     - 2001:67c:4e8::/48
   skip-domain:
-    - geosite:cn
-    - geosite:geolocation-cn
-    - geosite:category-ads-all
-    - geosite:category-games-cn
+ #   - geosite:ir
+ #   - geosite:geolocation-cn
+  #  - geosite:category-ads-all
+ #   - geosite:category-games-cn
     - +.gstatic.com
     - +.msftconnecttest.com
     - +.msftncsi.com
@@ -239,10 +239,10 @@ dns:
   fake-ip-range6: 2001:2::1/48
   fake-ip-disable-mapping: false
   fake-ip-filter:
-    - rule-set:private
-    - rule-set:fakeip_filter
-    - rule-set:geolocation-cn
-    - rule-set:googlefcm
+#    - rule-set:private
+#    - rule-set:fakeip_filter
+ #   - rule-set:geolocation-cn
+  #  - rule-set:googlefcm
   default-nameserver:
     - https://223.5.5.5/dns-query#DIRECT
     - https://1.12.12.12/dns-query#DIRECT
@@ -259,7 +259,7 @@ dns:
     - 'https://[2606:4700:4700::1111]/dns-query#PROXY'
     - 'https://[2001:4860:4860::8888]/dns-query#PROXY'
   nameserver-policy:
-    rule-set:cn:
+    rule-set:ir:
       - https://223.5.5.5/dns-query#DIRECT
       - https://1.12.12.12/dns-query#DIRECT
       - 'https://[2400:3200::1]/dns-query#DIRECT'
@@ -823,7 +823,7 @@ rules:
   - AND,((NETWORK,UDP),(DST-PORT,19302-19309)),REJECT
   - AND,((NETWORK,TCP),(DST-PORT,3478-3497)),REJECT
   - AND,((NETWORK,TCP),(DST-PORT,5349)),REJECT
-  - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((OR,((RULE-SET,cn),(RULE-SET,cn_ip,no-resolve)))))),REJECT
+  - AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((OR,((RULE-SET,ir),(RULE-SET,ircidr,no-resolve)))))),REJECT
   - DOMAIN,anthropic.auth0.com,PROXY
   - DOMAIN,anthropic.com.cdn.cloudflare.net,PROXY
   - DOMAIN,browser-intake-us5-datadoghq.com,PROXY
