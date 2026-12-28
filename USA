@@ -1,51 +1,230 @@
 port: 7892
-socks-port: 7893
-mixed-port: 1080
-redir-port: 7891
-tproxy-port: 1536
+socks-port: 7891
+mixed-port: 7890
+redir-port: 9797
+tproxy-port: 9898
 mode: rule
-udp: true
-ipv6: false
-tcp-concurrent: true
-unified-delay: false
-find-process-mode: off
-geodata-loader: memconservative
-geosite-matcher: succinct
-global-ua: mihomo
-etag-support: true
-log-level: error
+ipv6: true
 allow-lan: true
-bind-address: "*"
-disable-keep-alive: true
-keep-alive-interval: 60
-keep-alive-idle: 600
-
+log-level: debug
 external-controller: 127.0.0.1:9090
-secret: "0000"
-external-ui: "./Web/zashboard"
-external-ui-url: "https://github.com/Zephyruso/zashboard/releases/latest/download/dist-no-fonts.zip"
+external-controller-tls: 127.0.0.1:9443 
+secret: "0000" 
+external-controller-cors:
+  allow-origins:
+    - http://127.0.0.1:9090
+    - https://127.0.0.1:9090
+    - http://localhost:9090
+    - https://localhost:9090
+  allow-private-network: false
+
+external-controller-unix: mihomo.sock
+external-controller-pipe: \\.\pipe\mihomo
+external-controller-routing-mark: 0
+external-ui: das
+# external-ui-name: xd
+external-ui-url: "https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip"
+external-doh-server: /dns-query
+keep-alive-interval: 30
+find-process-mode: strict
+skip-auth-prefixes: 
+  - 127.0.0.1/8
+  - ::1/128
+lan-allowed-ips: 
+  - 0.0.0.0/0
+  - ::/0
+lan-disallowed-ips:
+  - 192.168.0.3/32
+unified-delay: false
+tcp-concurrent: true
+geodata-mode: true
+geodata-loader: standard
+geo-auto-update: true
+geo-update-interval: 24
+etag-support: true
+geox-url:
+  GeoIP: https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geoip.dat
+  GeoSite: https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geosite.dat
+  mmdb: https://raw.githubusercontent.com/Chocolate4U/Iran-clash-rules/release/geoip.metadb
+  ANS: https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/geolite2/GeoLite2-ASN.mmdb
 
 profile:
   store-selected: true
   store-fake-ip: true
-
+experimental:
+  quic-go-disable-gso: false
+  quic-go-disable-ecn: false
 ntp:
   enable: false
   write-to-system: false
-  server: time.apple.com
+  server: ntp.aliyun.com
   port: 123
-  interval: 60
-  dialer-proxy: DIRECT
+  interval: 30
 
+
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports:
+        - '80'
+        - 8080-8880
+      override-destination: true
+    TLS:
+      ports:
+        - '443'
+        - '8443'
+    QUIC:
+      ports:
+        - '443'
+        - '8443'
+  force-domain:
+    - +.google.com
+    - +.youtube.com
+    - +.telegram.org
+    - +.openai.com
+    - +.anthropic.com
+    - +.claude.ai
+    - +.claude.com
+    - +.claude.dev
+    - +.claudeusercontent.com
+    - +.twitter.com
+    - +.x.com
+    - +.googlevideo.com
+    - +.ytimg.com
+    - +.chatgpt.com
+  skip-dst-address:
+    - 91.105.192.0/23
+    - 91.108.4.0/22
+    - 91.108.8.0/21
+    - 91.108.16.0/21
+    - 91.108.56.0/22
+    - 95.161.64.0/20
+    - 149.154.160.0/20
+    - 185.76.151.0/24
+    - 2001:b28:f23d::/48
+    - 2001:b28:f23f::/48
+    - 2001:67c:4e8::/48
+  skip-domain:
+ #   - geosite:ir
+ #   - geosite:geolocation-cn
+  #  - geosite:category-ads-all
+ #   - geosite:category-games-cn
+    - +.gstatic.com
+    - +.msftconnecttest.com
+    - +.msftncsi.com
+    - +.captive.apple.com
+    - +.router.asus.com
+    - +.tplogin.cn
+    - +.hiwifi.com
+    - +.phicomm.me
+    - +.local
+    - +.lan
+    - +.home.arpa
+    - +.unionpay.com
+    - +.95516.com
+    - +.alipay.com
+    - +.alipayobjects.com
+    - +.tenpay.com
+    - +.wechatpay.cn
+    - +.abchina.com
+    - +.abchina.com.cn
+    - +.icbc.com.cn
+    - +.ccb.com
+    - +.boc.cn
+    - +.bankofchina.com
+    - +.cmbchina.com
+    - +.bankcomm.com
+    - +.psbc.com
+    - +.spdb.com.cn
+    - +.cib.com.cn
+    - +.cmbc.com.cn
+    - +.pingan.com
+    - +.cgbchina.com.cn
+    - +.hxb.com.cn
+    - +.cebbank.com
+    - +.citicbank.com
+    - +.ecitic.com
+    - +.gfbazc.com
+    - +.fzuol.com
+    - +.netsunion.org.cn
+    - +.tongdun.net
+    - +.ishumei.com
+    - +.geetest.com
+    - +.trustdevice.net
+    - +.rongcloud.cn
+    - +.rongcloud.com
+    - +.umeng.com
+    - +.umengcloud.com
+    - +.tongduncdn.com
+    - +.dingxiangyun.com
+    - +.dingxiangyun.cn
+    - +.rong360.com
+    - +.99bill.com
+    - +.chinapay.com
+    - +.yeepay.com
+    - +.jdpay.com
+    - +.unionpaysecure.com
+    - +.pingan.com.cn
+    - +.aegis.qq.com
+    - +.riskradar.net
+    - +.cpic.com.cn
+    - +.zhongan.com
+    - +.eastmoney.com
+    - +.htsc.com.cn
+    - +.gtja.com
+    - +.jpush.cn
+    - +.jpush.io
+    - +.jiguang.cn
+    - +.weixin.qq.com
+    - +.wx.qq.com
+    - +.servicewechat.com
+    - +.12306.cn
+    - +.railway12306.cn
+    - +.chinatax.gov.cn
+    - +.fuwu.nhsa.gov.cn
+    - +.gjzwfw.gov.cn
+    - +.xiaojukeji.com
+    - +.didichuxing.com
+    - +.work.weixin.qq.com
+    - +.meeting.tencent.com
+    - +.taobao.com
+    - +.jd.com
+    - +.pinduoduo.com
+    - +.meituan.com
+    - +.dianping.com
+    - +.ele.me
+    - +.amap.com
+    - +.baidu.com
+    - +.xiaohongshu.com
+    - +.kuaishou.com
+    - +.163.com
+    - +.weibo.com
+    - +.zhihu.com
+    - +.ctrip.com
+    - +.qunar.com
+    - +.sf-express.com
+    - +.dingtalk.com
+    - +.feishu.cn
+    - +.xuexi.cn
+    - +.chsi.com.cn
 tun:
   enable: true
-  device: tun0
-  stack: mixed
-  dns-hijack: [any:53, tcp://any:53]
+  stack: mips
+  congestion-controller: bbr
   auto-route: true
   strict-route: true
   auto-redirect: true
   auto-detect-interface: true
+  dns-hijack:
+    - 0.0.0.0:5591
+  udp-timeout: 300
+  route-exclude-address:
+    - 127.0.0.0/8
+    - ::1/128
   route-exclude-address: [10.0.0.0/8,100.64.0.0/10,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.168.0.0/16,198.18.0.0/15,"::/127","fc00::/7","fe80::/10","ff00::/8"]
 
 sniffer:
@@ -58,17 +237,20 @@ sniffer:
 
 dns:
   enable: true
-  listen: 0.0.0.0:1053
+  listen: 0.0.0.0:5591
   respect-rules: true
   prefer-h3: false
-  ipv6: false
+  ipv6: true
   ipv6-timeout: 3000
   use-hosts: true
   use-system-hosts: true
   cache-algorithm: arc
   default-nameserver:
-    - 223.5.5.5
-    - 120.53.53.53
+    - 127.0.0.1:5591
+    - 78.157.42.100
+    - 78.157.42.101
+    - 178.22.122.100
+    - 185.51.200.2
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.0/15
   fake-ip-range6: fc00::/18
@@ -106,15 +288,15 @@ dns:
   nameserver-policy:
     "rule-set:httpdns,ads,AWAvenue,anti-AD": "rcode://success"
   nameserver:
-    - https://8.8.8.8/dns-query#disable-qtype-65=true
-    - https://1.1.1.1/dns-query#disable-qtype-65=true
+    - https://dns.electrotm.org/dns-query#disable-qtype-65=true
+    - https://free.shecan.ir/dns-query#disable-qtype-65=true
   direct-nameserver-follow-policy: false
   direct-nameserver:
-    - https://223.5.5.5/dns-query#disable-qtype-65=true
-    - https://119.29.29.29/dns-query#disable-qtype-65=true
+    - https://dns.electrotm.org/dns-query#disable-qtype-65=true
+    - https://free.shecan.ir/dns-query#disable-qtype-65=true
   proxy-server-nameserver:
-    - https://223.6.6.6/dns-query#disable-qtype-65=true
-    - https://1.12.12.12/dns-query#disable-qtype-65=true
+    - https://dns.electrotm.org/dns-query#disable-qtype-65=true
+    - https://free.shecan.ir/dns-query#disable-qtype-65=true
 
 proxies:
 
@@ -130,8 +312,8 @@ proxy-providers:
   Miaona: {<<: *p, url: "https://raw.githubusercontent.com/iplocate/free-proxy-list/refs/heads/main/all-proxies.txt", path: ./proxy_providers/Miaona.yaml, # override: {<<: *smux, additional-prefix: "Miaona｜"}}
   Miaona2: {<<: *p, url: "https://raw.githubusercontent.com/proxifly/free-proxy-list/refs/heads/main/proxies/all/data.txt", path: ./proxy_providers/Miaona2.yaml # , override: {<<: *smux, additional-prefix: "Miaona2｜"}}
 #  魔戒: {<<: *p, url: "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml", path: ./proxy_providers/魔戒.yaml, override: {<<: *smux, additional-prefix: "魔戒｜"}}
-#  飞鸟云: {<<: *p, url: "https://shadowmere.xyz/api/b64sub/", path: ./proxy_providers/飞鸟云.yaml, override: {<<: *smux, additional-prefix: "飞鸟云｜"}}
-#  良心云: {<<: *p, url: "https://raw.githubusercontent.com/iplocate/free-proxy-list/refs/heads/main/countries/US/proxies.txt", path: ./proxy_providers/良心云.yaml, override: {<<: *smux, additional-prefix: "良心云｜"}}
+  飞鸟云: {<<: *p, url: "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport&format=text&protocol=socks5%2Chttp", path: ./proxy_providers/飞鸟云.yaml, # override: {<<: *smux, additional-prefix: "飞鸟云｜"}}
+  良心云: {<<: *p, url: "https://cdn.jsdelivr.net/gh/proxyscrape/free-proxy-list@main/proxies/all/data.txt", path: ./proxy_providers/良心云.yaml, # override: {<<: *smux, additional-prefix: "良心云｜"}}
 #  极速云: {<<: *p, url: "https://raw.githubusercontent.com/ProxyScrape/free-proxy-list/refs/heads/main/proxies/countries/us/data.txt", path: ./proxy_providers/极速云.yaml, override: {<<: *smux, additional-prefix: "极速云｜"}}
 #  顶级机场: {<<: *p, url: "https://raw.githubusercontent.com/ProxyScrape/free-proxy-list/refs/heads/main/proxies/countries/sg/data.txt", path: ./proxy_providers/顶级机场.yaml, override: {<<: *smux, additional-prefix: "顶级机场｜"}}
   
