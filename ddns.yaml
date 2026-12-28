@@ -1,32 +1,233 @@
+port: 7892
+socks-port: 7891
+mixed-port: 7890
+redir-port: 9797
+tproxy-port: 9898
+mode: rule
 ipv6: true
-udp: false
-udp-idle-timeout: 300
+allow-lan: true
+log-level: debug
+external-controller: 127.0.0.1:9090
+external-controller-tls: 127.0.0.1:9443 
+secret: "0000" 
+external-controller-cors:
+  allow-origins:
+    - http://127.0.0.1:9090
+    - https://127.0.0.1:9090
+    - http://localhost:9090
+    - https://localhost:9090
+  allow-private-network: false
+
+external-controller-unix: mihomo.sock
+external-controller-pipe: \\.\pipe\mihomo
+external-controller-routing-mark: 0
+external-ui: das
+# external-ui-name: xd
+external-ui-url: "https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip"
+external-doh-server: /dns-query
+keep-alive-interval: 30
+find-process-mode: strict
+skip-auth-prefixes: 
+  - 127.0.0.1/8
+  - ::1/128
+lan-allowed-ips: 
+  - 0.0.0.0/0
+  - ::/0
+lan-disallowed-ips:
+  - 192.168.0.3/32
 unified-delay: false
 tcp-concurrent: true
-find-process-mode: always
-
-profile:
-  store-selected: true
-  store-fake-ip: true
 geodata-mode: true
+geodata-loader: standard
+geo-auto-update: true
+geo-update-interval: 24
+etag-support: true
 geox-url:
   GeoIP: https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geoip.dat
   GeoSite: https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/release/geosite.dat
   mmdb: https://raw.githubusercontent.com/Chocolate4U/Iran-clash-rules/release/geoip.metadb
   ANS: https://raw.githubusercontent.com/Chocolate4U/Iran-v2ray-rules/geolite2/GeoLite2-ASN.mmdb
 
-tun:
+profile:
+  store-selected: true
+  store-fake-ip: true
+experimental:
+  quic-go-disable-gso: false
+  quic-go-disable-ecn: false
+ntp:
   enable: false
-  stack: mixed
-  auto-route: true
-  auto-detect-interface: true
-  strict-route: true
-  mtu: 1400
-  dns-hijack:
-    - any:53
+  write-to-system: false
+  server: ntp.aliyun.com
+  port: 123
+  interval: 30
+
 
 sniffer:
-  enable: false
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports:
+        - '80'
+        - 8080-8880
+      override-destination: true
+    TLS:
+      ports:
+        - '443'
+        - '8443'
+    QUIC:
+      ports:
+        - '443'
+        - '8443'
+  force-domain:
+    - +.google.com
+    - +.youtube.com
+    - +.telegram.org
+    - +.openai.com
+    - +.anthropic.com
+    - +.claude.ai
+    - +.claude.com
+    - +.claude.dev
+    - +.claudeusercontent.com
+    - +.twitter.com
+    - +.x.com
+    - +.googlevideo.com
+    - +.ytimg.com
+    - +.chatgpt.com
+  skip-dst-address:
+    - 91.105.192.0/23
+    - 91.108.4.0/22
+    - 91.108.8.0/21
+    - 91.108.16.0/21
+    - 91.108.56.0/22
+    - 95.161.64.0/20
+    - 149.154.160.0/20
+    - 185.76.151.0/24
+    - 2001:b28:f23d::/48
+    - 2001:b28:f23f::/48
+    - 2001:67c:4e8::/48
+  skip-domain:
+ #   - geosite:ir
+ #   - geosite:geolocation-cn
+  #  - geosite:category-ads-all
+ #   - geosite:category-games-cn
+    - +.gstatic.com
+    - +.msftconnecttest.com
+    - +.msftncsi.com
+    - +.captive.apple.com
+    - +.router.asus.com
+    - +.tplogin.cn
+    - +.hiwifi.com
+    - +.phicomm.me
+    - +.local
+    - +.lan
+    - +.home.arpa
+    - +.unionpay.com
+    - +.95516.com
+    - +.alipay.com
+    - +.alipayobjects.com
+    - +.tenpay.com
+    - +.wechatpay.cn
+    - +.abchina.com
+    - +.abchina.com.cn
+    - +.icbc.com.cn
+    - +.ccb.com
+    - +.boc.cn
+    - +.bankofchina.com
+    - +.cmbchina.com
+    - +.bankcomm.com
+    - +.psbc.com
+    - +.spdb.com.cn
+    - +.cib.com.cn
+    - +.cmbc.com.cn
+    - +.pingan.com
+    - +.cgbchina.com.cn
+    - +.hxb.com.cn
+    - +.cebbank.com
+    - +.citicbank.com
+    - +.ecitic.com
+    - +.gfbazc.com
+    - +.fzuol.com
+    - +.netsunion.org.cn
+    - +.tongdun.net
+    - +.ishumei.com
+    - +.geetest.com
+    - +.trustdevice.net
+    - +.rongcloud.cn
+    - +.rongcloud.com
+    - +.umeng.com
+    - +.umengcloud.com
+    - +.tongduncdn.com
+    - +.dingxiangyun.com
+    - +.dingxiangyun.cn
+    - +.rong360.com
+    - +.99bill.com
+    - +.chinapay.com
+    - +.yeepay.com
+    - +.jdpay.com
+    - +.unionpaysecure.com
+    - +.pingan.com.cn
+    - +.aegis.qq.com
+    - +.riskradar.net
+    - +.cpic.com.cn
+    - +.zhongan.com
+    - +.eastmoney.com
+    - +.htsc.com.cn
+    - +.gtja.com
+    - +.jpush.cn
+    - +.jpush.io
+    - +.jiguang.cn
+    - +.weixin.qq.com
+    - +.wx.qq.com
+    - +.servicewechat.com
+    - +.12306.cn
+    - +.railway12306.cn
+    - +.chinatax.gov.cn
+    - +.fuwu.nhsa.gov.cn
+    - +.gjzwfw.gov.cn
+    - +.xiaojukeji.com
+    - +.didichuxing.com
+    - +.work.weixin.qq.com
+    - +.meeting.tencent.com
+    - +.taobao.com
+    - +.jd.com
+    - +.pinduoduo.com
+    - +.meituan.com
+    - +.dianping.com
+    - +.ele.me
+    - +.amap.com
+    - +.baidu.com
+    - +.xiaohongshu.com
+    - +.kuaishou.com
+    - +.163.com
+    - +.weibo.com
+    - +.zhihu.com
+    - +.ctrip.com
+    - +.qunar.com
+    - +.sf-express.com
+    - +.dingtalk.com
+    - +.feishu.cn
+    - +.xuexi.cn
+    - +.chsi.com.cn
+tun:
+  enable: true
+  stack: mips
+  congestion-controller: bbr
+  auto-route: true
+  strict-route: true
+  auto-redirect: true
+  auto-detect-interface: true
+  dns-hijack:
+    - 0.0.0.0:53
+  udp-timeout: 300
+  route-exclude-address:
+    - 127.0.0.0/8
+    - ::1/128
+
+sniffer:
+  enable: true
   sniff:
     HTTP:
       ports: [80, 8080-8880]
@@ -41,7 +242,7 @@ dns:
   enable: true
   ipv6: true
   enhanced-mode: fake-ip
-  listen: 0.0.0.0:1053
+  listen: 0.0.0.0:5591
   fake-ip-range: 100.0.0.1/8
   use-hosts: true
   respect-rules: true
@@ -217,7 +418,7 @@ dns:
 proxy-providers:
   A1:
     type: http
-    url: "https://raw.githubusercontent.com/proxifly/free-proxy-list/refs/heads/main/proxies/countries/US/data.txt"
+    url: "https://raw.githubusercontent.com/proxifly/free-proxy-list/refs/heads/main/proxies/all/data.txt"
     path: ./hamrah/A1.yaml
     exclude-type: "ss|Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Relay|Smart|ShadowsocksR|Snell|Trojan|Ssh|Masque|TrustTunnel|ShadowQuic|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
     interval: 300
@@ -238,9 +439,9 @@ proxy-providers:
       - "meta/0.2.0.9.meta"
   A2:
     type: http
-    url: "https://raw.githubusercontent.com/mmpx12/proxy-list/refs/heads/master/proxies.txt"
+    url: "https://raw.githubusercontent.com/iplocate/free-proxy-list/refs/heads/main/all-proxies.txt"
     path: ./hamrah/A2.yaml
-    exclude-type: "ss|Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Relay|Smart|ShadowsocksR|Snell|Trojan|Ssh|Masque|TrustTunnel|ShadowQuic|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
+    exclude-type: "Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Relay|Smart|Snell|Trojan|Ssh|Masque|TrustTunnel|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
     interval: 300
     health-check:
       enable: true
@@ -275,7 +476,7 @@ rule-providers:
 proxy-groups:
   - name: Master
     type: select
-    exclude-type: "ss|Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Relay|ShadowsocksR|Snell|Trojan|Ssh|Masque|TrustTunnel|ShadowQuic|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
+  #  exclude-type: "ss|Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Relay|ShadowsocksR|Snell|Trojan|Ssh|Masque|TrustTunnel|ShadowQuic|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
     icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"
     lazy: false
     proxies:
@@ -286,7 +487,7 @@ proxy-groups:
   - name: select
     type: select
     include-all: true
-    exclude-type: "ss|Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Relay|Smart|ShadowsocksR|Snell|Trojan|Ssh|Masque|TrustTunnel|ShadowQuic|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
+    exclude-type: "Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Relay|Smart|Snell|Trojan|Ssh|Masque|TrustTunnel|ShadowQuic|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
     icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png"
     lazy: false
     proxies:
@@ -296,7 +497,7 @@ proxy-groups:
     icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Auto.png"
     include-all: true
     url: https://www.gstatic.com/generate_204
-    exclude-type: "ss|Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|ShadowsocksR|Snell|Trojan|Ssh|Masque|TrustTunnel|ShadowQuic|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
+    exclude-type: "Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Snell|Trojan|Ssh|Masque|TrustTunnel|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
     interval: 380
     tolerance: 80
     hidden: false
@@ -310,7 +511,7 @@ proxy-groups:
     hidden: false
     lazy: false
     include-all: true
-    exclude-type: "ss|Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Relay|Smart|ShadowsocksR|Snell|Trojan|Ssh|Masque|TrustTunnel|ShadowQuic|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
+    exclude-type: "Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Relay|Smart|Snell|Trojan|Ssh|Masque|TrustTunnel|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
 
   - name: iran
