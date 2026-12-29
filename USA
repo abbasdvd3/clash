@@ -309,13 +309,13 @@ check: &check {url: "https://www.gstatic.com/generate_204", interval: 600, timeo
 smux: &smux {udp: false, tfo: true, mptcp: true, ip-version: ipv4-prefer, client-fingerprint: chrome, smux: {enabled: true, protocol: h2mux, max-connections: 6, min-streams: 3, max-streams: 6, statistic: false, only-tcp: false, padding: true}}
 
 proxy-providers:
-  Miaona: {<<: *p, url: "https://raw.githubusercontent.com/iplocate/free-proxy-list/refs/heads/main/all-proxies.txt", path: ./proxy_providers/Miaona.yaml, # override: {<<: *smux, additional-prefix: "Miaona｜"}}
-  Miaona2: {<<: *p, url: "https://raw.githubusercontent.com/proxifly/free-proxy-list/refs/heads/main/proxies/all/data.txt", path: ./proxy_providers/Miaona2.yaml # , override: {<<: *smux, additional-prefix: "Miaona2｜"}}
-#  魔戒: {<<: *p, url: "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml", path: ./proxy_providers/魔戒.yaml, override: {<<: *smux, additional-prefix: "魔戒｜"}}
-  飞鸟云: {<<: *p, url: "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport&format=text&protocol=socks5%2Chttp", path: ./proxy_providers/飞鸟云.yaml, # override: {<<: *smux, additional-prefix: "飞鸟云｜"}}
-  良心云: {<<: *p, url: "https://cdn.jsdelivr.net/gh/proxyscrape/free-proxy-list@main/proxies/all/data.txt", path: ./proxy_providers/良心云.yaml, # override: {<<: *smux, additional-prefix: "良心云｜"}}
-#  极速云: {<<: *p, url: "https://raw.githubusercontent.com/ProxyScrape/free-proxy-list/refs/heads/main/proxies/countries/us/data.txt", path: ./proxy_providers/极速云.yaml, override: {<<: *smux, additional-prefix: "极速云｜"}}
-#  顶级机场: {<<: *p, url: "https://raw.githubusercontent.com/ProxyScrape/free-proxy-list/refs/heads/main/proxies/countries/sg/data.txt", path: ./proxy_providers/顶级机场.yaml, override: {<<: *smux, additional-prefix: "顶级机场｜"}}
+  Miaona: {<<: *p, url: "https://raw.githubusercontent.com/iplocate/free-proxy-list/refs/heads/main/all-proxies.txt", path: ./proxy_providers/Miaona.yaml}
+  Miaona2: {<<: *p, url: "https://raw.githubusercontent.com/proxifly/free-proxy-list/refs/heads/main/proxies/all/data.txt", path: ./proxy_providers/Miaona2.yaml}
+#  魔戒: {<<: *p, url: "https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml", path: ./proxy_providers/魔戒.yaml}
+  飞鸟云: {<<: *p, url: "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport&format=text&protocol=socks5%2Chttp", path: ./proxy_providers/飞鸟云.yaml}
+  良心云: {<<: *p, url: "https://cdn.jsdelivr.net/gh/proxyscrape/free-proxy-list@main/proxies/all/data.txt", path: ./proxy_providers/良心云.yaml}
+#  极速云: {<<: *p, url: "https://raw.githubusercontent.com/ProxyScrape/free-proxy-list/refs/heads/main/proxies/countries/us/data.txt", path: ./proxy_providers/极速云.yaml}
+#  顶级机场: {<<: *p, url: "https://raw.githubusercontent.com/ProxyScrape/free-proxy-list/refs/heads/main/proxies/countries/sg/data.txt", path: ./proxy_providers/顶级机场.yaml}
   
 proxy-groups:
   
