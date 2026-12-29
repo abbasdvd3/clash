@@ -486,8 +486,7 @@ proxy-groups:
     include-all: true
     url: https://www.gstatic.com/generate_204
     exclude-type: "Direct|Reject|RejectDrop|Compatible|Pass|PassRule|Rematch|Dns|Snell|Trojan|Ssh|Masque|TrustTunnel|OpenVPN|Tailscale|ZeroTier|EasyTier|GostRelay"
-    interval: 380
-    tolerance: 80
+    timeout: 10000
     hidden: false
     lazy: false
    # exclude-filter: "(?i)(官网|公告|通知|维护|订阅|防失联|最新网址|备用|客服|工单|联系|反馈|教程|使用说明|购买|续费|充值|返利|推荐|优惠|福利|活动|推广|代理商|机场|节点池|测速|解锁|说明|规则|TG|电报|Master|频道|群|讨论组|t\\.me/|流量|剩余|用量|到期|过期|续期|重置|重设|下次|距离|套餐|账单|有效期|时间|日期|定期|下方|地址|更新|\\bURL\\b|URL@|vpn|👆|👇|👉|⬇|⬆|✈|🛫|🛬|📢|🔗|\\s{4,})"
@@ -495,7 +494,7 @@ proxy-groups:
   - name: fallback
     type: fallback
     url: https://www.gstatic.com/generate_204
-    interval: 300
+    timeout: 10000
     hidden: false
     lazy: false
     include-all: true
